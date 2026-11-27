@@ -1,0 +1,21 @@
+{
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "confusion_matrix": [
+    [
+      600,
+      0
+    ],
+    [
+      0,
+      600
+    ]
+  ],
+  "samples_count": 6000,
+  "train_samples": 4800,
+  "test_samples": 1200,
+  "n_estimators": 80,
+  "max_depth": 15
+}

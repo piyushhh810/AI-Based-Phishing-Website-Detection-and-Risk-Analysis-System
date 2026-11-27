@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishShield AI | Next-Gen URL Phishing & Scam Detection System</title>
+    <meta name="description" content="AI-powered real-time URL phishing & gambling scam detection system with feature extraction, scikit-learn ML classification, and threat explainability.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Background Animated Particles / Grid Overlay -->
+    <div class="cyber-grid-overlay"></div>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="logo-container">
+            <div class="radar-pulse">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="brand-text">
+                <h1>PHISH<span>SHIELD</span> <span class="badge-ai">AI ENGINE</span></h1>
+                <p>Real-Time Intelligent URL Phishing, Casino & ISP Ban Detection</p>
+            </div>
+        </div>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="tab-scanner">
+                <i class="fa-solid fa-radar"></i> URL Scanner
+            </button>
+            <button class="nav-tab" data-tab="tab-sandbox">
+                <i class="fa-solid fa-brain"></i> ML Sandbox
+            </button>
+            <button class="nav-tab" data-tab="tab-dataset">
+                <i class="fa-solid fa-database"></i> Threat Dataset
+            </button>
+            <button class="nav-tab" data-tab="tab-api">
+                <i class="fa-solid fa-code"></i> API Integration
+            </button>
+        </nav>
+
+        <div class="system-status" id="system-status">
+            <span class="status-dot online"></span>
+            <span class="status-text" id="status-label">Engine: Checking...</span>
+        </div>
+    </header>
+
+    <!-- Main App Container -->
+    <main class="app-container">
+
+        <!-- TAB 1: URL SCANNER -->
+        <section id="tab-scanner" class="tab-content active">
+            <!-- Hero Scan Input Card -->
+            <div class="glass-card hero-scan-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-magnifying-glass"></i> Analyze URL Risk Vector & ISP Reachability</h2>
+                    <p>Enter any website URL to extract 25+ lexical, domain, AI threat indicators, and ISP Block status.</p>
+                </div>
+
+                <form id="scan-form" class="scan-input-wrapper">
+                    <div class="input-group">
+                        <i class="fa-solid fa-globe input-icon"></i>
+                        <input type="text" id="url-input" placeholder="e.g. https://www.9kboss.com/ or http://paypal-security-update.xyz/verify.php" required autocomplete="off">
+                        <button type="submit" id="btn-scan" class="btn-primary glow-effect">
+                            <i class="fa-solid fa-bolt"></i> Scan URL
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Quick Preset Test Buttons -->
+                <div class="quick-presets">
+                    <span class="preset-label"><i class="fa-solid fa-vial"></i> Quick Test Preset Samples:</span>
+                    <div class="preset-chips">
+                        <button class="chip chip-safe" data-url="https://www.google.com/search?q=ai+security">
+                            <i class="fa-solid fa-circle-check"></i> Safe: Google Search
+                        </button>
+                        <button class="chip chip-danger" data-url="http://paypal-security-update.account-verify.xyz/login.php?ref=192.168.1.1">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Brand Spoof: PayPal Mimic
+                        </button>
+                        <button class="chip chip-danger" data-url="https://www.9kboss.com/">
+                            <i class="fa-solid fa-dice"></i> Casino Scam: 9kBoss (100% Phishing)
+                        </button>
+                        <button class="chip chip-danger" data-url="https://parimatchs123.com">
+                            <i class="fa-solid fa-dice-five"></i> Illegal Betting: Parimatch Mirror
+                        </button>
+                        <button class="chip chip-danger" data-url="http://1xbet100.xyz/login">
+                            <i class="fa-solid fa-sack-dollar"></i> Scam Lure: 1xBet Mirror
+                        </button>
+                        <button class="chip chip-warning" data-url="http://bit.ly/3x89aQz">
+                            <i class="fa-solid fa-link-slash"></i> Shortener: Bit.ly Redirect
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="scan-loader" class="loader-container hidden">
+                <div class="cyber-spinner"></div>
+                <p>Extracting Lexical Features, Checking ISP Status & Running AI Classifier...</p>
+            </div>
+
+            <!-- Results Section (Dynamically Populated) -->
+            <div id="scan-results" class="scan-results-grid hidden">
+                <!-- Threat Meter Card -->
+                <div class="glass-card threat-gauge-card">
+                    <h3><i class="fa-solid fa-gauge-high"></i> AI Risk Score</h3>
+                    <div class="gauge-wrapper">
+                        <div class="gauge-ring" id="gauge-ring">
+                            <div class="gauge-center">
+                                <span class="score-number" id="score-val">0</span>
+                                <span class="score-percent">%</span>
+                                <div class="verdict-tag" id="verdict-tag">LEGITIMATE</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gauge-summary">
+                        <div class="stat-pill">
+                            <span class="pill-label">Phishing Probability</span>
+                            <span class="pill-value" id="prob-val">0.00</span>
+                        </div>
+                        <div class="stat-pill">
+                            <span class="pill-label">ISP Network Status</span>
+                            <span class="pill-value" id="isp-pill-val">Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Explainability & Risk Factors Card -->
+                <div class="glass-card risk-explainability-card">
+                    <h3><i class="fa-solid fa-list-check"></i> AI Threat Breakdown & Risk Factors</h3>
+                    <div id="risk-factors-list" class="risk-factors-container">
+                        <!-- Items populated via JS -->
+                    </div>
+                </div>
+
+                <!-- URL Metadata Breakdown Card -->
+                <div class="glass-card metadata-card">
+                    <h3><i class="fa-solid fa-diagram-project"></i> Structural & ISP Network Decomposition</h3>
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <span class="meta-title">Analyzed Hostname</span>
+                            <span class="meta-val" id="meta-host">-</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-title">Resolved IP Address</span>
+                            <span class="meta-val" id="meta-ip">-</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-title">Top Level Domain (TLD)</span>
+                            <span class="meta-val" id="meta-tld">-</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-title">Transport Protocol</span>
+                            <span class="meta-val" id="meta-scheme">-</span>
+                        </div>
+                        <div class="meta-item full-span">
+                            <span class="meta-title">ISP Accessibility Status</span>
+                            <span class="meta-val" id="meta-isp-reason">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Extraction Matrix Card -->
+                <div class="glass-card feature-matrix-card">
+                    <h3><i class="fa-solid fa-table-cells"></i> Extracted Feature Vector (25 Parameters)</h3>
+                    <div class="table-responsive">
+                        <table class="feature-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature Indicator</th>
+                                    <th>Value</th>
+                                    <th>Baseline Threshold</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="feature-matrix-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: ML MODEL SANDBOX -->
+        <section id="tab-sandbox" class="tab-content">
+            <div class="sandbox-grid">
+                <!-- Retraining Control Panel -->
+                <div class="glass-card sandbox-control">
+                    <h3><i class="fa-solid fa-sliders"></i> Model Retraining & Hyperparameters</h3>
+                    <p>Tune Random Forest classifier parameters and retrain model live.</p>
+
+                    <form id="retrain-form" class="hyperparameter-form">
+                        <div class="form-group">
+                            <label for="input-trees">
+                                Number of Estimators (Trees): <span id="val-trees" class="accent-text">100</span>
+                            </label>
+                            <input type="range" id="input-trees" min="10" max="300" step="10" value="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-depth">
+                                Max Tree Depth: <span id="val-depth" class="accent-text">15</span>
+                            </label>
+                            <input type="range" id="input-depth" min="3" max="40" step="1" value="15">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-split">
+                                Test Set Ratio: <span id="val-split" class="accent-text">20%</span>
+                            </label>
+                            <input type="range" id="input-split" min="0.1" max="0.4" step="0.05" value="0.2">
+                        </div>
+
+                        <button type="submit" id="btn-retrain" class="btn-primary glow-effect">
+                            <i class="fa-solid fa-arrows-rotate"></i> Retrain Random Forest Model
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Model Metrics Overview Card -->
+                <div class="glass-card metrics-overview">
+                    <h3><i class="fa-solid fa-chart-line"></i> Model Performance Evaluation</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <span class="metric-num" id="metric-acc">98.4%</span>
+                            <span class="metric-name">Accuracy</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-num" id="metric-prec">98.1%</span>
+                            <span class="metric-name">Precision</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-num" id="metric-rec">98.7%</span>
+                            <span class="metric-name">Recall</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-num" id="metric-f1">98.4%</span>
+                            <span class="metric-name">F1 Score</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Importance Chart -->
+                <div class="glass-card chart-card full-width">
+                    <h3><i class="fa-solid fa-chart-bar"></i> Top Feature Importance (Scikit-Learn Weights)</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="importanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: THREAT DATASET EXPLORER -->
+        <section id="tab-dataset" class="tab-content">
+            <div class="glass-card dataset-card">
+                <div class="card-header flex-between">
+                    <div>
+                        <h2><i class="fa-solid fa-database"></i> Phishing Benchmark Dataset Explorer</h2>
+                        <p>Browse, filter, and inspect labeled URLs (Legitimate vs Phishing).</p>
+                    </div>
+                    <div class="dataset-controls">
+                        <input type="text" id="dataset-search" placeholder="Search URL..." class="search-input">
+                        <select id="dataset-filter" class="filter-select">
+                            <option value="">All Classes</option>
+                            <option value="0">Legitimate (0)</option>
+                            <option value="1">Phishing (1)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="dataset-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>URL String</th>
+                                <th>Length</th>
+                                <th>Dots</th>
+                                <th>Entropy</th>
+                                <th>HTTPS</th>
+                                <th>Classification</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataset-table-body">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination-controls flex-between">
+                    <span id="page-info">Showing page 1 of 1</span>
+                    <div class="btn-group">
+                        <button id="btn-prev-page" class="btn-secondary"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                        <button id="btn-next-page" class="btn-secondary">Next <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: API INTEGRATION -->
+        <section id="tab-api" class="tab-content">
+            <div class="glass-card api-card">
+                <h2><i class="fa-solid fa-terminal"></i> REST API Documentation & Code Snippets</h2>
+                <p>Integrate the AI Phishing Detection service directly into your security stack or web proxy.</p>
+
+                <div class="code-snippets-wrapper">
+                    <div class="snippet-header">
+                        <span class="snippet-title">cURL Scan Command</span>
+                    </div>
+                    <pre><code class="code-block">curl -X POST "http://localhost:8000/api/v1/scan" \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://www.9kboss.com/"}'</code></pre>
+
+                    <div class="snippet-header">
+                        <span class="snippet-title">Python Request Example</span>
+                    </div>
+                    <pre><code class="code-block">import requests
+
+url = "http://localhost:8000/api/v1/scan"
+payload = {"url": "https://www.9kboss.com/"}
+response = requests.post(url, json=payload)
+result = response.json()
+
+print(f"Verdict: {result['data']['classification']}")
+print(f"Risk Score: {result['data']['risk_score']}%")
+print(f"ISP Reachability: {result['data']['isp_reachability']['status']}")</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>PhishShield AI Engine &copy; 2026 | Built with Python, Scikit-Learn, FastAPI & JavaScript</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
